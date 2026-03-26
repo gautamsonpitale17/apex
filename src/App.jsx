@@ -289,14 +289,21 @@ function MenLeaderboard() {
 
 function LocationSection() {
   const handleMapClick = () => {
-    window.open("https://maps.app.goo.gl/YourGymLocationLink", "_blank");
+    // Replace this string with your actual gym name or specific address
+    const gymAddress = encodeURIComponent("Apex Fitness Gym Nagpur");
+    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${gymAddress}`;
+    
+    window.open(googleMapsUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
     <section className="py-20 bg-black text-center relative">
       <div className="max-w-2xl mx-auto px-6">
         <p className="text-zinc-500 font-bold uppercase tracking-[0.3em] text-[10px] mb-4">Find the GYM</p>
-        <div className="relative inline-block p-[2px] overflow-hidden rounded-full group cursor-pointer" onClick={handleMapClick}>
+        <div 
+          className="relative inline-block p-[2px] overflow-hidden rounded-full group cursor-pointer" 
+          onClick={handleMapClick}
+        >
           <div className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#dc2626_0%,#000_50%,#dc2626_100%)]" />
           <div className="inline-flex h-full w-full items-center justify-center rounded-full bg-zinc-950 px-12 py-4 text-sm font-black uppercase tracking-widest text-white backdrop-blur-3xl group-hover:-translate-y-1 transition-transform duration-300">
             <span className="mr-2">📍</span> Location
