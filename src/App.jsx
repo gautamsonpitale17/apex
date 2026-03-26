@@ -556,7 +556,7 @@ function Footer() {
 function WhatsApp() {
   return (
     <a
-      href="https://wa.me/919876543210"
+      href="https://wa.me/919022095010"
       target="_blank"
       className="fixed bottom-6 right-6 md:bottom-10 md:right-10 bg-green-600 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shadow-2xl hover:-translate-y-1 transition-transform duration-300 z-50 shadow-green-600/20"
     >
