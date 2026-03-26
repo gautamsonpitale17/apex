@@ -289,8 +289,7 @@ function MenLeaderboard() {
 
 function LocationSection() {
   const handleMapClick = () => {
-    // Replace this string with your actual gym name or specific address
-    const gymAddress = encodeURIComponent("Apex Fitness Gym Nagpur");
+    const gymAddress = encodeURIComponent("Apex Fitness Gym Wardha");
     const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${gymAddress}`;
     
     window.open(googleMapsUrl, "_blank", "noopener,noreferrer");
@@ -306,7 +305,7 @@ function LocationSection() {
         >
           <div className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#dc2626_0%,#000_50%,#dc2626_100%)]" />
           <div className="inline-flex h-full w-full items-center justify-center rounded-full bg-zinc-950 px-12 py-4 text-sm font-black uppercase tracking-widest text-white backdrop-blur-3xl group-hover:-translate-y-1 transition-transform duration-300">
-            <span className="mr-2">📍</span> Location
+            <span className="mr-2">📍</span> Location in Wardha
           </div>
         </div>
       </div>
@@ -471,7 +470,7 @@ function Contact() {
   const [phone, setPhone] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
-    const msg = `Hi APEX Fitness! I'm ${name} (${phone}). I want to join the gym.`;
+    const msg = `Hi APEX Fitness Wardha! I'm ${name} (${phone}). I want to join the gym.`;
     window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`);
   };
   return (
@@ -517,7 +516,7 @@ function Footer() {
               APE<span className="text-red-600">X</span> <span className="text-red-600 font-normal lowercase text-xl ml-1">fitness</span>
             </h2>
             <p className="text-zinc-500 text-xs font-bold uppercase tracking-widest max-w-sm leading-relaxed">
-              The premier destination for elite performance. We provide the steel, you provide the will. Join the top 1%.
+              The premier destination for elite performance in Wardha. We provide the steel, you provide the will.
             </p>
           </div>
           <div>
@@ -537,7 +536,7 @@ function Footer() {
             <h4 className="text-xs font-black uppercase tracking-[0.2em] text-red-600 mb-6">Connect</h4>
             <div className="flex gap-4">
               <a 
-                href="https://instagram.com/apex_fitnesss" 
+                href="https://instagram.com/apex_fitness_wardha" 
                 target="_blank" 
                 rel="noreferrer"
                 className="w-10 h-10 rounded-full border border-zinc-800 flex items-center justify-center hover:bg-white hover:text-black transition-all duration-300 group hover:-translate-y-1"
