@@ -1,4 +1,4 @@
-APEX Fitness: A modern gym website built with **React** and **Tailwind CSS**, focused on performance, animations, and a premium fitness vibe.
+APEX Fitness: a modern gym website built with **React**, **Tailwind CSS**, **Vite**, and **Supabase** (reviews, live occupancy, leaderboards, owner tools).
 
 Features:
 
@@ -8,9 +8,8 @@ Features:
 - Leaderboards (Men/Women)
 - WhatsApp & contact integration
 
-:Tech Stack
+Tech stack: React 19, Tailwind CSS, Vite, Framer Motion, `@supabase/supabase-js`.
 
-- React
-- Tailwind CSS
+**Handover:** see [HANDOVER.md](./HANDOVER.md) for environment variables, Supabase migrations, and deploy notes.
 
 Live: https://apex-react-neon.vercel.app/

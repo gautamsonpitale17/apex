@@ -1,0 +1,5 @@
+# Allow indexing; tighten or add Disallow rules if you add a staging host with the same build.
+User-agent: *
+Allow: /
+
+Sitemap: https://apex-react-neon.vercel.app/sitemap.xml
