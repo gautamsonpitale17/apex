@@ -1409,43 +1409,82 @@ function Blog() {
 }
 
 // ─── OFFERS ───────────────────────────────────────────────────────────────────
+const HOT_OFFERS = [
+  { id: "duo", title: "Duo", price: "₹4,499/mo", line: "Partner up. Special rate for two." },
+  { id: "trio", title: "Trio", price: "₹3,999/mo", line: "Three members. Bundled savings." },
+  { id: "couple", title: "Couple", price: "₹5,299/mo", line: "Train together. Exclusive pair pricing." },
+];
+
 function OffersSection() {
-  const [closed, setClosed] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(3 * 60 * 60);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    const i = setInterval(() => setTimeLeft(t => Math.max(0, t - 1)), 1000);
-    return () => clearInterval(i);
-  }, []);
-  const fmt = s => {
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const sec = s % 60;
-    return `${h}h ${m}m ${sec}s`;
-  };
-  if (closed) return null;
+    if (paused) return undefined;
+    const t = setInterval(() => setIndex((i) => (i + 1) % HOT_OFFERS.length), 3000);
+    return () => clearInterval(t);
+  }, [paused]);
   return (
-    <section className="py-20 bg-zinc-950 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 via-transparent to-red-900/20" />
+    <section className="py-20 md:py-24 bg-zinc-950 relative overflow-hidden" aria-labelledby="hot-offers-heading">
+      <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 via-transparent to-red-900/20 pointer-events-none" />
       <div className="max-w-4xl mx-auto px-6 text-center relative">
-        <button onClick={()=>setClosed(true)} className="absolute top-0 right-6 text-zinc-600 hover:text-white text-2xl transition-colors">×</button>
-        <Reveal><SectionLabel>Limited Offer</SectionLabel></Reveal>
+        <Reveal><SectionLabel>Hot Offers</SectionLabel></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="text-5xl md:text-7xl font-black uppercase leading-[0.9] mb-4" style={{fontFamily:"'Oswald', sans-serif"}}>
-            50% OFF <br/><span className="text-red-600">FIRST MONTH</span>
+          <h2 id="hot-offers-heading" className="text-4xl md:text-6xl font-black uppercase leading-[0.95] mb-10 md:mb-12" style={{ fontFamily: "'Oswald', sans-serif" }}>
+            PICK YOUR <span className="text-red-600">DEAL</span>
           </h2>
         </Reveal>
-        <Reveal delay={0.15}><p className="text-zinc-400 text-sm uppercase tracking-widest mb-8 max-w-md mx-auto">New members only. Limited spots. Don't miss the chance to join Wardha's elite gym at half price.</p></Reveal>
-        <Reveal delay={0.2}>
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <span className="text-zinc-500 text-xs font-black uppercase tracking-widest">Offer ends in</span>
-            <div className="bg-black border border-zinc-800 rounded-xl px-4 py-2 font-black text-2xl text-red-500" style={{fontFamily:"'Oswald', sans-serif"}}>{fmt(timeLeft)}</div>
+        <Reveal delay={0.15}>
+          <div
+            className="relative max-w-lg mx-auto"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <div className="swipe-container rounded-3xl border border-zinc-800 bg-black/80 backdrop-blur-sm card-shine">
+              <motion.div
+                className="flex"
+                animate={{ x: `-${index * 100}%` }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {HOT_OFFERS.map((o) => (
+                  <div
+                    key={o.id}
+                    className="min-w-full flex-shrink-0 px-6 py-10 md:px-10 md:py-12 min-h-[200px] md:min-h-[220px] flex flex-col items-center justify-center"
+                  >
+                    <p className="text-[10px] font-black uppercase tracking-[0.35em] text-red-500 mb-3">Limited</p>
+                    <h3 className="text-5xl md:text-6xl font-black uppercase text-white mb-3" style={{ fontFamily: "'Oswald', sans-serif" }}>
+                      {o.title}
+                    </h3>
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-1">Starting at</p>
+                    <p className="text-3xl md:text-4xl font-black text-red-500 mb-4 tracking-tight" style={{ fontFamily: "'Oswald', sans-serif" }}>
+                      {o.price}
+                    </p>
+                    <p className="text-zinc-400 text-sm md:text-base max-w-xs mx-auto leading-relaxed">{o.line}</p>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+            <div className="flex justify-center gap-2 mt-6" role="tablist" aria-label="Hot offer slides">
+              {HOT_OFFERS.map((o, i) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`Show ${o.title} offer`}
+                  onClick={() => setIndex(i)}
+                  className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 ${i === index ? "w-8 bg-red-600" : "w-2.5 bg-zinc-700 hover:bg-zinc-500"}`}
+                />
+              ))}
+            </div>
+            <motion.a
+              href="#contact"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 mt-8 bg-red-600 hover:bg-red-500 text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs md:text-sm glow-red-sm transition-colors"
+            >
+              Ask about this offer →
+            </motion.a>
           </div>
-        </Reveal>
-        <Reveal delay={0.25}>
-          <motion.a href="#contact" whileHover={{scale:1.05,y:-2}} whileTap={{scale:0.96}}
-            className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-10 py-5 rounded-full font-black uppercase tracking-widest text-sm glow-red transition-all">
-            Claim This Offer →
-          </motion.a>
         </Reveal>
       </div>
     </section>
@@ -1530,6 +1569,21 @@ function Contact() {
                 <p>Wardha, Maharashtra</p>
                 <p>{SITE_PHONE_DISPLAY}</p>
                 <p>@{INSTAGRAM_HANDLE}</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.25}>
+              <div className="mt-8 py-3">
+                <div className="rounded-2xl border border-red-600/35 bg-gradient-to-br from-red-950/40 to-zinc-950/80 p-5 md:p-6 animate-float">
+                <h3 className="text-xl md:text-2xl font-black uppercase leading-tight text-white" style={{ fontFamily: "'Oswald', sans-serif" }}>
+                  Refer a friend — <span className="text-red-500">50% off</span>
+                </h3>
+                <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                  Bring someone new to APEX and you both unlock savings on membership.
+                </p>
+                <p className="mt-2 text-[11px] text-zinc-500 font-semibold uppercase tracking-wider">
+                  Tell us their name when you sign up. Staff will apply the promo.
+                </p>
+                </div>
               </div>
             </Reveal>
           </div>
