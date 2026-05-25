@@ -268,7 +268,7 @@ export function DashboardSection() {
                     <input
                       value={draft.name}
                       onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
-                      className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                      className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-zinc-500"
                     />
                     <div className="grid grid-cols-2 gap-3">
                       <div>
@@ -278,7 +278,7 @@ export function DashboardSection() {
                           min={0}
                           value={draft.participants}
                           onChange={(e) => setDraft((d) => ({ ...d, participants: e.target.value }))}
-                          className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                          className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-zinc-500"
                         />
                       </div>
                       <div>
@@ -289,7 +289,7 @@ export function DashboardSection() {
                           max={100}
                           value={draft.progress}
                           onChange={(e) => setDraft((d) => ({ ...d, progress: e.target.value }))}
-                          className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                          className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-zinc-500"
                         />
                       </div>
                     </div>
@@ -299,7 +299,7 @@ export function DashboardSection() {
                         value={draft.winner}
                         onChange={(e) => setDraft((d) => ({ ...d, winner: e.target.value }))}
                         placeholder="Name or In Progress"
-                        className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                        className="w-full rounded-xl border border-zinc-700 bg-black/50 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-zinc-500"
                       />
                     </div>
                     <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">

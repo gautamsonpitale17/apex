@@ -234,7 +234,7 @@ export function StoreCartPanel() {
                   onClick={handlePlaceOrder}
                   disabled={!canPlace}
                   className={`w-full py-4 rounded-2xl font-black uppercase text-xs tracking-widest transition-colors flex items-center justify-center gap-2 ${
-                    canPlace ? "bg-red-600 hover:bg-red-500 text-white glow-red-sm" : "bg-zinc-800 text-zinc-500 cursor-not-allowed"
+                    canPlace ? "bg-red-600 hover:bg-red-500 text-white" : "bg-zinc-800 text-zinc-500 cursor-not-allowed"
                   }`}
                 >
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden>

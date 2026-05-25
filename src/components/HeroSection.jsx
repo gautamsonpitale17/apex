@@ -176,8 +176,6 @@ export function HeroSection() {
 
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-black via-black/60 to-black/10" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black via-transparent to-black/30" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-64 bg-red-600/15 rounded-full blur-[120px] z-[1]" />
-
       <motion.div
         style={{ y: fgY }}
         className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 pt-24 pb-8 md:pb-16 w-full will-change-transform"
@@ -245,13 +243,9 @@ export function HeroSection() {
           >
             <motion.a
               href="#contact"
-              whileHover={{
-                scale: 1.04,
-                y: -2,
-                boxShadow: "0 16px 32px rgba(220,38,38,0.35)",
-              }}
+              whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96, y: 0 }}
-              className="inline-flex items-center justify-center min-h-[44px] bg-red-600 hover:bg-red-500 text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-full font-black uppercase text-xs sm:text-sm tracking-widest glow-red transition-all"
+              className="inline-flex items-center justify-center min-h-[44px] bg-red-600 hover:bg-red-500 text-white px-6 py-3 sm:px-7 sm:py-3.5 rounded-full font-black uppercase text-xs sm:text-sm tracking-widest transition-all"
             >
               Start Free Trial
             </motion.a>
@@ -309,7 +303,7 @@ export function HeroSection() {
             disabled={busy}
             aria-expanded={editorOpen}
             aria-haspopup={!isUnlocked() || !hasSessionPin() ? "dialog" : undefined}
-            className="w-full text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black/80 disabled:opacity-60"
+            className="w-full text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black/80 disabled:opacity-60"
           >
             <div className="flex items-center justify-between mb-2 sm:mb-3 gap-1">
               <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-zinc-500 leading-tight">
@@ -387,7 +381,7 @@ export function HeroSection() {
         >
           {[
             ["500+", "Members"],
-            ["8+", "Trainers"],
+            ["3", "Trainers"],
             ["18°", "Temp"],
           ].map(([n, l]) => (
             <div
@@ -417,22 +411,6 @@ export function HeroSection() {
         onDismissError={() => setPinError("")}
         description="Enter PIN"
       />
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-      >
-        <span className="text-[9px] font-black uppercase tracking-[0.3em] text-zinc-600">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-px h-8 bg-gradient-to-b from-zinc-600 to-transparent"
-        />
-      </motion.div>
     </section>
   );
 }

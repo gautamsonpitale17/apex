@@ -264,7 +264,7 @@ export function JoinedTicker() {
         <button
           type="button"
           onClick={handleStripClick}
-          className="w-full flex items-center justify-center gap-4 px-4 min-h-[40px] text-left hover:bg-zinc-900/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 rounded-none"
+          className="w-full flex items-center justify-center gap-4 px-4 min-h-[40px] text-left hover:bg-zinc-900/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 rounded-none"
           aria-label="Recent joiners. Tap to manage with owner PIN."
         >
           <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse shrink-0" />
@@ -336,7 +336,7 @@ export function JoinedTicker() {
                 disabled={actionBusy}
                 rows={4}
                 placeholder={"Alex\nJordan"}
-                className="w-full rounded-2xl border border-zinc-700 bg-black/60 px-4 py-3 text-white text-sm placeholder:text-zinc-600 outline-none transition-colors focus:border-red-600 focus:ring-2 focus:ring-red-600/30 disabled:opacity-60 mb-3"
+                className="w-full rounded-2xl border border-zinc-700 bg-black/60 px-4 py-3 text-white text-sm placeholder:text-zinc-600 outline-none transition-colors focus:border-red-600 focus:ring-2 focus:ring-zinc-500 disabled:opacity-60 mb-3"
               />
               <div className="flex flex-wrap gap-2 mb-6">
                 <button

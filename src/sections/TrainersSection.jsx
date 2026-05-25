@@ -20,7 +20,6 @@ export function TrainersSection() {
 
   return (
     <section id="trainers" className="py-24 md:py-32 bg-zinc-950 relative overflow-hidden">
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-red-600/5 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <div className="text-center mb-16">
           <Reveal><SectionLabel>Our Team</SectionLabel></Reveal>

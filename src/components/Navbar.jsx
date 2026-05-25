@@ -60,7 +60,7 @@ export function Navbar() {
               )}
             </motion.button>
             <motion.a href="#contact" whileHover={{scale:1.05,y:-1}} whileTap={{scale:0.97}}
-              className="hidden md:inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-6 py-2.5 rounded-full font-black uppercase text-[11px] tracking-widest transition-colors glow-red-sm">
+              className="hidden md:inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-6 py-2.5 rounded-full font-black uppercase text-[11px] tracking-widest transition-colors">
               Join Now
             </motion.a>
             <button onClick={()=>setMenuOpen(!menuOpen)} className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu">

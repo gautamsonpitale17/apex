@@ -35,13 +35,14 @@ import { Reveal } from "./components/Reveal.jsx";
 import { SectionLabel } from "./components/SectionLabel.jsx";
 import { slideLeft, slideRight, staggerContainer, staggerItem } from "./components/animationVariants.js";
 import { TRAINERS } from "./constants/trainers.js";
+import { handlePayment } from "./lib/razorpayPayment.js";
 import compoundLiftsBlogImg from "./assets/compound-lifts-apex.webp";
 import recoveryBlogImg from "./assets/recovery-apex.webp";
 import nutritionBlogImg from "./assets/nutrition-apex.webp";
 import weightLiftingBlogImg from "./assets/weight-lifting-apex.jpg";
 
 /** Display + WhatsApp (E.164 without +) + Instagram */
-const SITE_PHONE_DISPLAY = "+91 80109 27603";
+const SITE_PHONE_DISPLAY = "+918010927603";
 const SITE_PHONE_WA = "918010927603";
 const INSTAGRAM_HANDLE = "apex_fitnesss";
 const GYM_HOURS_MORNING = "5:00 AM – 11:00 AM";
@@ -58,14 +59,11 @@ const GLOBAL_STYLES = `
   ::selection { background:#dc2626; }
   @keyframes ticker-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
   @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-  @keyframes pulse-red { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.4)} 50%{box-shadow:0 0 0 12px rgba(220,38,38,0)} }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
   @keyframes float-slow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
   @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
   .animate-ticker { animation:ticker-scroll 22s linear infinite; }
   .animate-ticker-slow { animation:ticker-scroll 38s linear infinite; }
-  .glow-red { box-shadow:0 0 40px rgba(220,38,38,0.35); }
-  .glow-red-sm { box-shadow:0 0 18px rgba(220,38,38,0.25); }
   .card-shine { position:relative; overflow:hidden; }
   .card-shine::after { content:''; position:absolute; inset:0; background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.06) 50%,transparent 60%); transform:translateX(-100%); transition:transform 0.55s ease; }
   .card-shine:hover::after { transform:translateX(100%); }
@@ -73,7 +71,6 @@ const GLOBAL_STYLES = `
   .swipe-container { overflow:hidden; touch-action:pan-y; }
   .animate-float { animation:float 3s ease-in-out infinite; }
   .animate-float-slow { animation:float-slow 4s ease-in-out infinite; }
-  .animate-pulse-red { animation:pulse-red 2s ease-in-out infinite; }
   .perspective-1000 { perspective: 1000px; }
   input[type=range] { -webkit-appearance:none; appearance:none; height:4px; background:rgba(255,255,255,0.1); border-radius:2px; outline:none; }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:#dc2626; cursor:pointer; }
@@ -151,7 +148,7 @@ function PRTicker() {
 
 // ─── ABOUT ────────────────────────────────────────────────────────────────────
 function AboutUs() {
-  const stats=[["500+","Members"],["8+","Trainers"],["5★","Rated"],["3+","Years"]];
+  const stats=[["500+","Members"],["3","Trainers"],["5★","Rated"],["3+","Years"]];
   return (
     <section id="about" className="py-24 md:py-32 bg-black">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
@@ -190,7 +187,7 @@ function AboutUs() {
             </Reveal>
             <Reveal delay={0.2}>
               <motion.a href="#contact" whileHover={{scale:1.05,y:-2}} whileTap={{scale:0.96}}
-                className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white px-8 py-4 rounded-full font-black uppercase text-sm tracking-widest transition-colors glow-red-sm">
+                className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white px-8 py-4 rounded-full font-black uppercase text-sm tracking-widest transition-colors">
                 Book Free Trial <span>→</span>
               </motion.a>
             </Reveal>
@@ -333,6 +330,7 @@ function Plans() {
   const [planIdx, setPlanIdx] = useState(0);
   const swipeRef = useRef(null);
   const [startX, setStartX] = useState(null);
+  const addToast = useToast();
 
   const handleTouchStart = e => setStartX(e.touches[0].clientX);
   const handleTouchEnd = e => {
@@ -345,6 +343,21 @@ function Plans() {
     let p = billing==="yearly" ? Math.round(plan.price*0.8) : plan.price;
     if (family) p = Math.round(p * (1 + (members-1)*0.6));
     return p;
+  };
+
+  const payForPlan = async (plan) => {
+    try {
+      const amountInr = getPrice(plan);
+      const result = await handlePayment({
+        amountInr,
+        customer: {},
+      });
+
+      if (result.ok) addToast("Payment verified. Membership unlocked.", "success");
+      else addToast(result.reason || "Payment not completed", "error");
+    } catch (e) {
+      addToast(e?.message || "Payment error", "error");
+    }
   };
 
   return (
@@ -387,7 +400,7 @@ function Plans() {
               transition={{type:"spring",stiffness:250,damping:20}}
               style={{transformStyle:"preserve-3d"}}
               className={`relative bg-black border-2 rounded-3xl p-8 card-shine ${plan.color}`}>
-              {plan.popular && <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 px-6 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest glow-red-sm">Most Popular</div>}
+              {plan.popular && <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 px-6 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest">Most Popular</div>}
               <h3 className="text-2xl font-black uppercase mb-2 text-white" style={{fontFamily:"'Oswald', sans-serif"}}>{plan.name}</h3>
               <div className="flex items-end gap-1 mb-6">
                 <span className="text-5xl font-black text-white" style={{fontFamily:"'Oswald', sans-serif"}}>₹{getPrice(plan).toLocaleString()}</span>
@@ -398,10 +411,29 @@ function Plans() {
                   <li key={f} className="flex items-center gap-3 text-sm text-zinc-400"><span className="text-red-500 font-black">✓</span>{f}</li>
                 ))}
               </ul>
-              <motion.a href="#contact" whileHover={{scale:1.02}} whileTap={{scale:0.97}}
-                className={`block w-full text-center py-4 rounded-2xl font-black uppercase text-sm tracking-widest transition-colors ${plan.popular?"bg-red-600 hover:bg-red-500 text-white glow-red-sm":"border border-zinc-700 hover:border-red-600 text-white"}`}>
-                Get Started
-              </motion.a>
+              <div className="grid grid-cols-1 gap-3">
+                <motion.button
+                  type="button"
+                  onClick={() => payForPlan(plan)}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  className={`block w-full text-center py-4 rounded-2xl font-black uppercase text-sm tracking-widest transition-colors ${
+                    plan.popular
+                      ? "bg-red-600 hover:bg-red-500 text-white"
+                      : "border border-zinc-700 hover:border-red-600 text-white"
+                  }`}
+                >
+                  Pay now
+                </motion.button>
+                <motion.a
+                  href="#contact"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="block w-full text-center py-4 rounded-2xl font-black uppercase text-sm tracking-widest transition-colors border border-zinc-800 hover:border-red-600 text-zinc-300 hover:text-white"
+                >
+                  Talk to us
+                </motion.a>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -421,7 +453,23 @@ function Plans() {
                   <li key={f} className="flex items-center gap-3 text-sm text-zinc-400"><span className="text-red-500 font-black">✓</span>{f}</li>
                 ))}
               </ul>
-              <a href="#contact" className={`block w-full text-center py-4 rounded-2xl font-black uppercase text-sm tracking-widest ${PLANS[planIdx].popular?"bg-red-600 text-white":"border border-zinc-700 text-white"}`}>Get Started</a>
+              <div className="grid grid-cols-1 gap-3">
+                <button
+                  type="button"
+                  onClick={() => payForPlan(PLANS[planIdx])}
+                  className={`block w-full text-center py-4 rounded-2xl font-black uppercase text-sm tracking-widest ${
+                    PLANS[planIdx].popular ? "bg-red-600 text-white" : "border border-zinc-700 text-white"
+                  }`}
+                >
+                  Pay now
+                </button>
+                <a
+                  href="#contact"
+                  className="block w-full text-center py-4 rounded-2xl font-black uppercase text-sm tracking-widest border border-zinc-800 text-zinc-300"
+                >
+                  Talk to us
+                </a>
+              </div>
             </motion.div>
           </AnimatePresence>
           <div className="flex justify-center gap-3 mt-6">
@@ -492,7 +540,7 @@ function EcommerceStore() {
         <AnimatePresence>
           {upsell&&(
             <motion.div initial={{opacity:0,y:-20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-20}}
-              className="mb-6 bg-gradient-to-r from-red-900/50 to-zinc-900 border border-red-600/30 rounded-2xl p-4 flex items-center justify-between">
+              className="mb-6 bg-zinc-900 border border-zinc-700 rounded-2xl p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <svg className="w-8 h-8 flex-shrink-0 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
@@ -584,7 +632,15 @@ function PersonalTraining() {
       "Please reply to confirm this slot. Thank you!",
     ].join("\n");
 
-  const memberDigits = normalizeMemberPhoneDigits(memberPhone);
+  useEffect(() => {
+    if (!booked) return;
+    const t = setTimeout(() => {
+      setBooked(false);
+      setSelected(null);
+      setSlot(null);
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [booked]);
 
   const handleConfirm = () => {
     const nameTrimmed = memberName.trim();
@@ -609,7 +665,7 @@ function PersonalTraining() {
     setBooked(true);
     if (!waWindow) {
       addToast(
-        `Pop-up blocked. Tap "Message ${selectedTrainer.name.split(" ")[0]}" below to open WhatsApp with your APEX Fitness booking.`,
+        "Pop-up blocked. Allow pop-ups for this site, then confirm booking again to open WhatsApp.",
         "owner",
       );
     } else {
@@ -619,18 +675,6 @@ function PersonalTraining() {
       );
     }
   };
-
-  // Same copy as on confirm — trainer wa.me link (digits only, no +)
-  const trainerWALink = selectedTrainer && slot && memberDigits.length >= 12
-    ? `https://wa.me/${selectedTrainer.phone}?text=${encodeURIComponent(
-        buildPersonalTrainingTrainerMessage(memberName.trim(), memberDigits, slot, selectedTrainer.name),
-      )}`
-    : "#";
-
-  const memberWALink =
-    memberDigits.length >= 12
-      ? `https://wa.me/${memberDigits}?text=${encodeURIComponent(`Hi ${memberName.trim() || "there"}! This is ${selected} from APEX Fitness. See you at ${slot}!`)}`
-      : null;
 
   return (
     <section className="py-24 md:py-32 bg-zinc-950">
@@ -701,48 +745,25 @@ function PersonalTraining() {
                   <motion.button
                     onClick={handleConfirm}
                     whileHover={{scale:1.04,y:-2}} whileTap={{scale:0.96}}
-                    className="bg-red-600 hover:bg-red-500 text-white px-8 py-3 rounded-xl font-black uppercase text-xs tracking-widest transition-colors glow-red-sm">
+                    className="bg-red-600 hover:bg-red-500 text-white px-8 py-3 rounded-xl font-black uppercase text-xs tracking-widest transition-colors">
                     Confirm Booking
                   </motion.button>
                 </motion.div>
               )}
             </div>
           ) : (
-            <motion.div initial={{opacity:0,scale:0.9}} animate={{opacity:1,scale:1}} className="text-center py-12 bg-zinc-950 border border-zinc-800 rounded-3xl">
+            <motion.div
+              initial={{opacity:0,scale:0.9}}
+              animate={{opacity:1,scale:1}}
+              className="text-center py-12 bg-zinc-950 border border-zinc-800 rounded-3xl"
+            >
               <div className="mb-4 flex justify-center">
                 <svg className="w-16 h-16 text-green-500" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" fill="none"/>
                   <path d="M8 12l2.5 2.5L16 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <h3 className="text-3xl font-black uppercase text-white mb-2" style={{fontFamily:"'Oswald', sans-serif"}}>Booked!</h3>
-              <p className="text-zinc-400 text-sm mb-8">
-                Session with {selected} at {slot}. Your booking message should have opened in WhatsApp — send it so your trainer can confirm. Use the buttons below if you need to open the chat again.
-              </p>
-
-              {/* WhatsApp Connect Links */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center px-6">
-                <motion.a
-                  href={trainerWALink} target="_blank" rel="noopener noreferrer"
-                  whileHover={{scale:1.04,y:-2}} whileTap={{scale:0.96}}
-                  className="flex items-center gap-3 bg-green-600 hover:bg-green-500 text-white px-6 py-4 rounded-2xl font-black uppercase text-sm tracking-widest transition-colors">
-                  <svg className="w-5 h-5 fill-white flex-shrink-0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                  Message {selected?.split(" ")[0]}
-                </motion.a>
-                {memberWALink && (
-                  <motion.a
-                    href={memberWALink} target="_blank" rel="noopener noreferrer"
-                    whileHover={{scale:1.04,y:-2}} whileTap={{scale:0.96}}
-                    className="flex items-center gap-3 bg-zinc-800 hover:bg-zinc-700 text-white px-6 py-4 rounded-2xl font-black uppercase text-sm tracking-widest transition-colors">
-                    Trainer → Your WhatsApp
-                  </motion.a>
-                )}
-              </div>
-
-              <button onClick={()=>{setBooked(false);setSelected(null);setSlot(null);setMemberName("");setMemberPhone("");}}
-                className="mt-8 text-xs text-zinc-600 hover:text-red-500 font-bold uppercase tracking-widest transition-colors">
-                Book Another Session
-              </button>
+              <h3 className="text-3xl font-black uppercase text-white" style={{fontFamily:"'Oswald', sans-serif"}}>Booked!</h3>
             </motion.div>
           )}
         </Reveal>
@@ -810,7 +831,7 @@ function FitnessQuiz() {
               </AnimatePresence>
             </div>
           ) : (
-            <motion.div initial={{opacity:0,scale:0.9}} animate={{opacity:1,scale:1}} className="bg-zinc-950 border border-red-600/40 rounded-3xl p-8 text-center">
+            <motion.div initial={{opacity:0,scale:0.9}} animate={{opacity:1,scale:1}} className="bg-zinc-950 border border-zinc-700 rounded-3xl p-8 text-center">
               <div className="mb-4 flex justify-center">
                 <svg className="w-14 h-14 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
                   <circle cx="12" cy="12" r="9" strokeDasharray="4 3"/>
@@ -1425,7 +1446,6 @@ function OffersSection() {
   }, [paused]);
   return (
     <section className="py-20 md:py-24 bg-zinc-950 relative overflow-hidden" aria-labelledby="hot-offers-heading">
-      <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 via-transparent to-red-900/20 pointer-events-none" />
       <div className="max-w-4xl mx-auto px-6 text-center relative">
         <Reveal><SectionLabel>Hot Offers</SectionLabel></Reveal>
         <Reveal delay={0.1}>
@@ -1472,7 +1492,7 @@ function OffersSection() {
                   aria-selected={i === index}
                   aria-label={`Show ${o.title} offer`}
                   onClick={() => setIndex(i)}
-                  className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 ${i === index ? "w-8 bg-red-600" : "w-2.5 bg-zinc-700 hover:bg-zinc-500"}`}
+                  className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 ${i === index ? "w-8 bg-red-600" : "w-2.5 bg-zinc-700 hover:bg-zinc-500"}`}
                 />
               ))}
             </div>
@@ -1480,7 +1500,7 @@ function OffersSection() {
               href="#contact"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 mt-8 bg-red-600 hover:bg-red-500 text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs md:text-sm glow-red-sm transition-colors"
+              className="inline-flex items-center gap-2 mt-8 bg-red-600 hover:bg-red-500 text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs md:text-sm transition-colors"
             >
               Ask about this offer →
             </motion.a>
@@ -1557,7 +1577,6 @@ function Contact() {
   };
   return (
     <section id="contact" className="py-24 md:py-32 bg-zinc-950 relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-red-600/5 rounded-full blur-3xl pointer-events-none"/>
       <div className="max-w-5xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 items-center">
           <div className="lg:col-span-2">
@@ -1573,7 +1592,7 @@ function Contact() {
             </Reveal>
             <Reveal delay={0.25}>
               <div className="mt-8 py-3">
-                <div className="rounded-2xl border border-red-600/35 bg-gradient-to-br from-red-950/40 to-zinc-950/80 p-5 md:p-6 animate-float">
+                <div className="rounded-2xl border border-zinc-700 bg-zinc-900/80 p-5 md:p-6 animate-float">
                 <h3 className="text-xl md:text-2xl font-black uppercase leading-tight text-white" style={{ fontFamily: "'Oswald', sans-serif" }}>
                   Refer a friend — <span className="text-red-500">50% off</span>
                 </h3>
@@ -1633,7 +1652,7 @@ function Contact() {
                       className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-2xl px-5 py-4 text-white font-bold text-sm placeholder:text-zinc-700 transition-colors outline-none resize-none"/>
                   </div>
                   <motion.button type="submit" whileHover={{scale:1.02,y:-1}} whileTap={{scale:0.98}}
-                    className="w-full bg-red-600 hover:bg-red-500 text-white py-4 rounded-2xl font-black uppercase tracking-widest text-sm transition-colors glow-red-sm flex items-center justify-center gap-2">
+                    className="w-full bg-red-600 hover:bg-red-500 text-white py-4 rounded-2xl font-black uppercase tracking-widest text-sm transition-colors flex items-center justify-center gap-2">
                     Book Free Trial
                   </motion.button>
                   <p className="text-center text-[10px] text-zinc-600 font-bold uppercase tracking-wider">We'll reach you on WhatsApp within minutes</p>

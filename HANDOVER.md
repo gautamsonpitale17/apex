@@ -9,6 +9,12 @@ Copy `.env.example` to `.env` and set:
 | `VITE_SUPABASE_URL` | Yes (for Supabase features) | Project URL from Supabase **Settings → API**. |
 | `VITE_SUPABASE_ANON_KEY` | Yes | **anon public** key only — never the `service_role` key in frontend code or env files that ship to browsers. |
 | `VITE_WHATSAPP_OWNER` | Optional | E.164 digits for store order WhatsApp (see `src/lib/whatsappOwner.js`). |
+| `SUPABASE_URL` | Only for server cron/API | Same project URL, but used by server-side routes (not bundled into the client). |
+| `SUPABASE_SERVICE_ROLE_KEY` | Only for server cron/API | **Server-only** key for scheduled jobs (never expose in `VITE_*`). |
+| `GYM_TIMEZONE` | Optional | Used by the membership expiry cron if `private_app_config.gym_timezone` is not set. Defaults to `UTC`. |
+| `WHATSAPP_CLOUD_ENABLED` | Optional | Set `true` to enable direct WhatsApp sending via Meta Cloud API. |
+| `WHATSAPP_CLOUD_ACCESS_TOKEN` | Required for WhatsApp sending | Server-only token for Meta Graph API. |
+| `WHATSAPP_CLOUD_PHONE_NUMBER_ID` | Required for WhatsApp sending | The WhatsApp “phone number id” used to send messages. |
 
 There is **no** analytics integration in this repo; if the client adds Google Analytics / Plausible / etc., document new `VITE_*` vars in `.env.example` and this file.
 
@@ -21,6 +27,10 @@ There is **no** analytics integration in this repo; if the client adds Google An
   `UPDATE public.private_app_config SET value = 'your_secure_pin' WHERE key = 'occupancy_pin';`
 
   Replace the default `CHANGE_ME` from the live occupancy migration.
+
+- **Gym timezone (optional)**: The membership expiry cron will prefer this DB value if set:
+
+  `INSERT INTO public.private_app_config (key, value) VALUES ('gym_timezone', 'Asia/Kolkata') ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;`
 
 - **Realtime**: Tables added to `supabase_realtime` publication are listed in migrations (`reviews`, `live_occupancy`, `strength_leaderboard`, `recent_joiners`, `member_challenges`).
 

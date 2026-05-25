@@ -7,7 +7,7 @@ export const TRAINERS = [
     rating:4.9, reviews:[], phone:"918010927603" },
   { name:"Kavya Nair", role:"Yoga & Wellness Lead", exp:"6 Years", spec:"Flexibility & Recovery",
     img:kavyaTrainerImg,
-    rating:4.8, reviews:[], phone:"919022095010" },
+    rating:4.8, reviews:[], phone:"918010927603" },
   { name:"Rohan Patil", role:"Cardio & Conditioning", exp:"5 Years", spec:"HIIT & Functional Fitness",
     img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=776&auto=format&fit=crop",
     rating:4.7, reviews:[], phone:"918010927603" },

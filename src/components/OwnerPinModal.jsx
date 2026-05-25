@@ -83,7 +83,7 @@ export function OwnerPinModal({
                     setPin(e.target.value);
                   }}
                   disabled={busy}
-                  className="w-full rounded-2xl border border-zinc-700 bg-black/60 px-4 py-3 text-white text-sm tracking-widest placeholder:text-zinc-600 outline-none transition-colors focus:border-red-600 focus:ring-2 focus:ring-red-600/30 disabled:opacity-60"
+                  className="w-full rounded-2xl border border-zinc-700 bg-black/60 px-4 py-3 text-white text-sm tracking-widest placeholder:text-zinc-600 outline-none transition-colors focus:border-red-600 focus:ring-2 focus:ring-zinc-500 disabled:opacity-60"
                   placeholder="••••"
                 />
               </div>
